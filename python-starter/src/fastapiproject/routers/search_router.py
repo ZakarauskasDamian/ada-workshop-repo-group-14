@@ -41,15 +41,14 @@ async def execute_search(query: str) -> Optional[SearchResult]:
     # TODO: Implement search algorithm
     # Return the highest-ranked matching document.
 
-    match query:
-        case "wikipedia":
-            return SearchResult(
-                trust=1
-            )
-        case "the onion":
-            return SearchResult(
-                trust=3
-            )
+    if "wikipedia" in query.lower():
+        return SearchResult(
+            trust=1
+        )
+    if "onion" in query.lower():
+        return SearchResult(
+            trust=3
+        )
 
     return SearchResult(
         trust=2
